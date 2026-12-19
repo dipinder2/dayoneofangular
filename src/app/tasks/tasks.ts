@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component , signal} from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,12 @@ import { Component } from '@angular/core';
   // styleUrl: './tasks.css',
   templateUrl: './tasks.html',
 })
-export class Tasks {}
+export class Tasks {
+  count = signal(0);
+  addone() {
+    this.count.set(this.count() + 1);
+  }
+  subtractone: () => void = () => {
+    this.count.set(this.count() - 1);
+  };
+}

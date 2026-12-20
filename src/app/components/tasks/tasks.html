@@ -1,0 +1,9 @@
+<input type="textarea" [(ngModel)]="name">
+<button (click)="addTask()">Add Task</button>
+
+
+@for(task of tasks(); track $index){
+    <p>{{task}}
+    <button (click) = "removeTask($index)">Remove Task</button>
+    </p>
+}

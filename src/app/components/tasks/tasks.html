@@ -1,9 +1,14 @@
 <input type="textarea" [(ngModel)]="name">
+<checkbox [(ngModel)]="completed"> Completed</checkbox>
 <button (click)="addTask()">Add Task</button>
 
 
-@for(task of tasks(); track $index){
-    <p>{{task}}
-    <button (click) = "removeTask($index)">Remove Task</button>
-    </p>
+
+
+@for (task of tasks() | keyvalue; track task.key) {
+<div>
+    <p> <span [class.completed]="task.value">{{task.key}}</span>:<input type="checkbox" [(ngModel)]="task.value" (ngModelChange)="setCompleted(task.key, $event)"/></p>
+</div>
+} @empty {
+<p>No tasks yet.</p>
 }
